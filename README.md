@@ -3,7 +3,7 @@
 
 Ce projet est un dashboard interactif développé avec Streamlit pour analyser les performances de livraison.
 
-## 🎯 Objectif
+## Objectif
 
 Analyser les délais de livraison et identifier les facteurs influents :
 
