@@ -11,7 +11,6 @@ st.title("Analyse des performances de livraison")
 def load_data():
     df = pd.read_csv("train.csv")
 
-    # Nettoyage colonnes texte
     text_cols = [
         "City",
         "Road_traffic_density",
@@ -25,13 +24,13 @@ def load_data():
         if col in df.columns:
             df[col] = df[col].astype(str).str.strip()
 
-    # Nettoyage météo
+   
     if "Weatherconditions" in df.columns:
         df["Weatherconditions"] = df["Weatherconditions"].str.replace(
             r"^conditions\s+", "", regex=True
         )
 
-    # Temps de livraison
+  
     if "Time_taken(min)" in df.columns:
         df["Time_taken(min)"] = (
             df["Time_taken(min)"]
@@ -40,14 +39,14 @@ def load_data():
             .astype(float)
         )
 
-    # Heure de commande
+
     if "Time_Orderd" in df.columns:
         df["order_hour"] = pd.to_numeric(
             df["Time_Orderd"].astype(str).str.slice(0, 2),
             errors="coerce"
         )
 
-    # Colonnes numériques utiles
+
     num_cols = [
         "Delivery_person_Age",
         "Delivery_person_Ratings",
@@ -62,7 +61,7 @@ def load_data():
         if col in df.columns:
             df[col] = pd.to_numeric(df[col], errors="coerce")
 
-    # Calcul distance haversine
+
     required_geo = [
         "Restaurant_latitude",
         "Restaurant_longitude",
@@ -84,7 +83,6 @@ def load_data():
     else:
         df["distance_km"] = np.nan
 
-    # Tranche horaire
     if "order_hour" in df.columns:
         df["tranche_horaire"] = pd.cut(
             df["order_hour"],
@@ -93,11 +91,11 @@ def load_data():
             ordered=False
         )
 
-    # SLA 30 min
+  
     if "Time_taken(min)" in df.columns:
         df["sla_30"] = np.where(df["Time_taken(min)"] <= 30, "Respect SLA", "Hors SLA")
 
-    # Garder lignes valides
+   
     keep_cols = [
         "Time_taken(min)",
         "distance_km",
